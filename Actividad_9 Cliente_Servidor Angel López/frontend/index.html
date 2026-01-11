@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Inventario</title>
+</head>
+<body>
+  <h1>Inventario - Cliente/Servidor</h1>
+
+  <h3>Registrar Producto</h3>
+  <input id="nombre" placeholder="Nombre">
+  <input id="categoria" placeholder="Categoría">
+  <input id="cantidad" type="number" placeholder="Cantidad">
+  <input id="precio" type="number" placeholder="Precio">
+  <button onclick="agregar()">Agregar</button>
+
+  <h3>Listado de Productos</h3>
+  <ul id="lista"></ul>
+
+  <script>
+    function cargar() {
+      fetch('http://localhost:3000/api/productos')
+        .then(res => res.json())
+        .then(data => {
+          lista.innerHTML = data.map(p =>
+            `<li>${p.nombre} | ${p.categoria} | ${p.cantidad} unidades</li>`
+          ).join('');
+        });
+    }
+
+    function agregar() {
+      fetch('http://localhost:3000/api/productos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: nombre.value,
+          categoria: categoria.value,
+          cantidad: cantidad.value,
+          precio: precio.value
+        })
+      }).then(() => cargar());
+    }
+
+    cargar();
+  </script>
+</body>
+</html>
